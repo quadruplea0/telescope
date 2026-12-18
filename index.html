@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>chrome-lens-ocr</title>
+    <style>
+      :root { color-scheme: dark; }
+      body { font-family: system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; background: #111; color: #eee; }
+      [hidden] { display: none !important; }
+      #drop { display: block; border: 1px dashed #666; padding: 2rem; text-align: center; cursor: pointer; }
+      #drop.over { background: #222; }
+      #preview { display: block; max-width: 100%; max-height: 360px; margin-top: 1rem; }
+      .row { display: flex; gap: 0.5rem; margin: 1rem 0; }
+      pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #1a1a1a; padding: 0.75rem; }
+      .error { color: #f77; }
+    </style>
+  </head>
+  <body>
+    <h1>chrome-lens-ocr</h1>
+
+    <label id="drop">
+      <input id="file" type="file" accept="image/*" hidden />
+      choose an image, drag &amp; drop, or paste with Ctrl+V
+    </label>
+
+    <img id="preview" alt="selected image" hidden />
+
+    <div class="row" id="searchRow" hidden>
+      <button id="lens">Search with Google Lens</button>
+    </div>
+
+    <p id="status"></p>
+
+    <div class="row" id="actions" hidden>
+      <button id="copy">Copy text</button>
+      <button id="again">Scan another</button>
+    </div>
+
+    <pre id="output" hidden></pre>
+
+    <details id="jsonBox" hidden>
+      <summary>Raw JSON</summary>
+      <pre id="json"></pre>
+    </details>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
